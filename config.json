@@ -1,0 +1,9 @@
+{
+    "visa_address": "TCPIP0::192.168.100.165::INSTR",
+    "channels": ["CH1", "CH2", "CH3", "CH4"],
+    "points": 500,
+    "buffer_size": 50,
+    "acquisition_rate_hz": 50,
+    "server_host": "0.0.0.0",
+    "server_port": 5000
+}

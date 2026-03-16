@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Oscilloscope Stream</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="/static/plot.js"></script>
+
+</head>
+
+<body>
+
+<h2>Tektronix Oscilloscope Live Stream</h2>
+
+<button onclick="connectScope()">Connect</button>
+<button onclick="startStream()">Start Streaming</button>
+<button onclick="stopStream()">Stop Streaming</button>
+<span id="status"></span>
+
+<div style="margin-top:8px;">
+<span>Channels: </span>
+<span id="channelToggles"></span>
+</div>
+
+<div style="margin-top:8px;">
+<button onclick="toggleFreeze()" id="freezeBtn">Freeze</button>
+<button onclick="saveCSV()" id="csvBtn" disabled>Save CSV</button>
+<button onclick="savePNG()" id="pngBtn" disabled>Save PNG</button>
+<span id="freezeStatus"></span>
+</div>
+
+<div id="plot" style="width:100%;height:80vh;"></div>
+
+</body>
+
+</html>
