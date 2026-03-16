@@ -61,6 +61,22 @@ function buildChannelToggles(configured, active) {
 
 }
 
+function refreshScaling() {
+
+    fetch("/refresh", {method: "POST"})
+        .then(r => r.json())
+        .then(data => {
+
+            if (data.error) {
+                alert(data.error);
+            } else {
+                updateStatus();
+            }
+
+        });
+
+}
+
 function connectScope() {
 
     const el = document.getElementById("status");

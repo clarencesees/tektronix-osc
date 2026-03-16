@@ -13,7 +13,7 @@ A Flask web application that streams live waveform data from a Tektronix oscillo
   - `.csv` (time + voltage data for all visible channels)
   - `.png` (1920x1080 plot screenshot)
   - Filenames include timestamps by default
-- Auto-refreshing scaling parameters — channels turned on/off on the oscilloscope are detected within 2 seconds
+- Manual scaling refresh — click **Refresh Scaling** after changing channels/V-div/timebase on the oscilloscope
 - Graceful startup — server starts even if the oscilloscope is unreachable; connect/reconnect from the UI
 - Interactive Plotly.js charts with voltage vs. time display
 
@@ -53,7 +53,7 @@ Edit `config.json`:
 
 ```json
 {
-    "visa_address": "TCPIP0::192.168.1.165::INSTR",
+    "visa_address": "TCPIP0::192.168.100.165::INSTR",
     "channels": ["CH1", "CH2", "CH3", "CH4"],
     "points": 500,
     "buffer_size": 50,
@@ -92,9 +92,10 @@ sudo ufw allow 5000/tcp
 1. Click **Connect** to establish (or re-establish) the oscilloscope connection
 2. Click **Start Streaming** to begin receiving live data in your browser
 3. Use the **channel checkboxes** to show/hide individual channels
-4. Click **Freeze** to capture the current waveform, then **Save CSV** or **Save PNG**
-5. Click **Unfreeze** to resume live updates
-6. Click **Stop Streaming** to close your SSE connection (does not affect other users)
+4. Click **Refresh Scaling** after changing channels, V/div, or timebase on the oscilloscope
+5. Click **Freeze** to capture the current waveform, then **Save CSV** or **Save PNG**
+6. Click **Unfreeze** to resume live updates
+7. Click **Stop Streaming** to close your SSE connection (does not affect other users)
 
 ## Multi-User
 

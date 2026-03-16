@@ -136,31 +136,15 @@ def read_channel(ch):
 # ACQUISITION THREAD
 # ==============================
 
-SCALING_REFRESH_INTERVAL = 2.0
-
 def acquisition_loop():
 
     global buffer, frame_id
 
-    last_scaling_refresh = 0
-
     while True:
 
-        if connected and scope is not None:
+        if connected and scope is not None and time_axis is not None:
 
-            now = time.time()
-
-            if now - last_scaling_refresh > SCALING_REFRESH_INTERVAL:
-
-                try:
-                    with scope_lock:
-                        refresh_scaling()
-                except Exception:
-                    pass
-
-                last_scaling_refresh = now
-
-            if time_axis is not None:
+            with scope_lock:
 
                 frame = {
                     "id": frame_id,
@@ -173,8 +157,7 @@ def acquisition_loop():
                     if ch in scaling:
 
                         try:
-                            with scope_lock:
-                                frame["channels"][ch] = read_channel(ch)
+                            frame["channels"][ch] = read_channel(ch)
                         except Exception:
                             pass
 
@@ -205,6 +188,23 @@ def reconnect():
     connect_scope()
 
     return {"connected": connected}
+
+
+@app.route("/refresh", methods=["POST"])
+def refresh():
+
+    if not connected:
+        return {"error": "Oscilloscope not connected"}, 503
+
+    try:
+        with scope_lock:
+            refresh_scaling()
+    except Exception as e:
+        return {"error": str(e)}, 500
+
+    return {
+        "channels_active": list(scaling.keys())
+    }
 
 
 @app.route("/status")

@@ -95,3 +95,29 @@ Fixes and features:
 - Updated `README.md` to reflect all current features, configuration, usage, and multi-user support
 - Created this `PROMPTS.md` file
 - Initialized git repo and pushed to GitHub
+
+## 11. Acquisition Performance Optimization
+
+**Prompt:** *The plot update rate has taken a hit since the last changes. How do we improve this?*
+
+Two performance bottlenecks identified:
+
+1. **`refresh_scaling()` blocking acquisition** — 20 VISA round-trips (5 queries × 4 channels) every 2 seconds while holding the lock stalled frame acquisition for hundreds of ms each time
+2. **Lock acquired per-channel** — 4 separate lock/unlock cycles per frame instead of one
+
+Initial fix:
+- Single lock acquisition per loop iteration — covers both scaling refresh and all channel reads, eliminating redundant lock overhead
+- Scaling refresh interval increased from 2s to 30s (configurable via `scaling_refresh_s` in `config.json`)
+
+## 12. Scaling Refresh as Manual Toggle
+
+**Prompt:** *Actually, instead, would it make more sense to configure the scaling refresh as a toggle?*
+
+Agreed that periodic polling was unnecessary — scaling only changes when the user adjusts the oscilloscope settings, which is infrequent and deliberate.
+
+Changes:
+- Removed periodic `refresh_scaling()` from the acquisition loop entirely — loop now does pure data reads with zero overhead
+- Added `POST /refresh` endpoint that re-queries scaling under the lock on demand
+- Added **Refresh Scaling** button to the UI next to channel checkboxes
+- Removed `scaling_refresh_s` from `config.json` (no longer needed)
+- Acquisition performance fully restored — no VISA overhead except data reads
